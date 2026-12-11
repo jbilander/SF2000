@@ -74,7 +74,8 @@ U14 | Level shifter 74LVC8T245PW,118 | TSSOP-24 | Clockport data bus CP_D0-CP_D7
 U15 | Level shifter 74LVC8T245PW,118 | TSSOP-24 | Clockport address and control (CP_A2-CP_A5, /CS, /IORD, /IOWR). +5V on the A side, 3V3 on the B side, DIR and /OE tied low so it always drives 3V3 -> +5V <br />[74LVC8T245PW,118](https://www.mouser.com/en/ProductDetail/771-74LVC8T245PW118)
 U16 | Raspberry Pi RP2354A | QFN-60, 7x7mm, 0.4mm pitch | MCU with 2 MB stacked flash. SPI slave to the FPGA (`SS_RP2354`, `IRQ_RP2354`) plus a UART link to the ESP32-C5 <br />[RP2354A (SC1511-A4)](https://www.mouser.com/en/ProductDetail/358-SC151113)
 U17 | 74LVC1G57GV Configurable Multiple-Function Gate | TSOP-6 / SOT457 / SC-88A | Wired as XNOR with A and B tied together: CLK7M = CCK XNOR CCKQ (replaces the SN74LVC2G86DCUR XOR of Rev. 2B). This is how the 7 MHz is generated on every supported machine - the real 7M is not present on the co-pro slot of the early German A2000, nor on A500 Rev 3 and Rev 5, but CCK and CCKQ always are <br />[74LVC1G57GV,125](https://www.mouser.com/en/ProductDetail/771-LVC1G57GV125)
-J1 | Goldfingers on PCB, 86-pin | ENIG | Order PCB with Goldfingers, ENIG and 45 degrees chamfered edge (or chamfer the edge yourself with a file)
+U18 | 74LVC1G07SE-7 Single Buffer with Open-Drain Output | SOT-353 / SC-70-5 / TSOP-5 (KiCad footprint `SOT65P210X110-5N`) | Drives the clockport `/RESET` on J12 pin 40. The FPGA asserts `CP_RESET` on ball C10, U18 passes it through as an open-drain output `CP_RST`, and RN6 pulls that up to **+5V** - so the buffer does the 3V3 -> 5V translation as well. This replaces the earlier arrangement where the clockport reset came straight off the goldfinger, and it lets the FPGA reset a wedged clockport device on its own without rebooting the machine, which is what the FPGA-owned mode needs. Decoupled by C19
+J1 | Goldfingers on PCB, 86-pin | ENIG | Order PCB with Goldfingers, ENIG and 45 degrees chamfered edge (or chamfer the edge yourself with a file). The soldermask is also opened between the finger pads - not electrically necessary, but it makes the chamfer obvious to JLCPCB, who otherwise tend to skip it even when it is selected
 J2 | CFGIN-header, Two-Pin Header | 2.54mm (1 x 2) | Put a jumper shunt here to activate autoconfig, or a CONFIGOUT-wire from another device into pin 2. Pin 2 is pulled up to +5V by R21
 J3 | JTAG-header | Dual row 2.54mm (2 x 5) Pin Male Header |
 J4 | JP-header JP2, JP3 | 2.54mm (2 x 2) Pin Male Header | JP2 = Generate E-CLK (if the internal 68k is removed from the socket), JP3 = MapROM
@@ -85,7 +86,7 @@ J8 | GCT MEM2055-00-190-01-A Micro SD Card Socket | 9-pin push-pull micro-SD soc
 J9 | SD_LED header, Two-Pin Header | 2.54mm (2 x 1) | Driven by U12 inverter buffer when /SD_CS is being asserted. Connect here to drive an external HDD-LED
 J10 | SD_ACTIVE low signal, Right angle Single-Pin Header | 0.64 mm square pin angled | Driven by U12 inverter buffer when /SD_CS is being asserted. Connect from here to a [LED-board](https://github.com/jbilander/A500_IDE_LED_board) (Active low +5V-signal)
 J11 | RP2354A UART0, TX0 / RX0 | 2.54mm (1 x 2) Pin Male Header | Console header for U16
-J12 | CLOCKPORT-header | 2.00mm 22-Pin (2x11) Pin Male Header | Caution: This header is +5V levels. Be careful with orientation
+J12 | CLOCKPORT-header | 2.00mm 22-Pin (2x11) Pin Male Header | Caution: This header is +5V levels. Be careful with orientation. `/RESET` on pin 40 is driven by the FPGA through U18 rather than coming from the Amiga bus, so a wedged device can be reset on its own
 J13 | JP-header JP1 | 2.54mm (2 x 1) Pin Male Header | 7 MHz / Turbo selector
 J14 | USB-C Receptacle USB 2.0, HRO TYPE-C-31-M-12 | 16-pin SMD | Native USB for the ESP32-C5 (U13)
 J15 | SPI-header: CS0, PROG_DET, SCK, MISO, MOSI, GND | 2.54mm (1 x 6) Pin Male Header | External SPI access to U9. `PROG_DET` tells the FPGA that a programmer is attached so it releases the bus
@@ -119,20 +120,22 @@ R23 | 10k Ω Resistor | 0603 | Pull-down for `PROG_DET`
 R24 | 10k Ω Resistor | 0603 | Pull-up for the ESP32-C5 `EN` pin, forms an RC reset delay with C46
 R25 | 10k Ω Resistor | 0603 | Pull-up for `CP_D_OE` on the 3V3 side
 R26,R27 | 10k Ω Resistor | 0603 | Pull-ups for JP2 and JP3
+R28 | 1k Ω Resistor | 0603 | Pull-down on `CP_RESET` between the FPGA and U18. It holds U18's input low while the FPGA is still unconfigured, so the open-drain output pulls the clockport `/RESET` low and the device is held in reset from power-on until the firmware releases it
 RN1 | Resistor pack 10k Ω (CAY16-103J4LF) | 1206 | Pull-ups for RAMSZ0-RAMSZ3 (S1) <br />[CAY16-103J4LF](https://www.digikey.com/en/products/detail/bourns-inc/cay16-103j4lf/431579)
 RN2 | Resistor pack 10k Ω (CAY16-103J4LF) | 1206 | Pull-ups for JP1, `TMS`, `CONF_DONE` and `nSTATUS`
 RN3 | Resistor pack 10k Ω (CAY16-103J4LF) | 1206 | Pull-ups for `ESP32_CTS`, `nCONFIG`, `SD_D2` and `SD_CS`
 RN4 | Resistor pack 10k Ω (CAY16-103J4LF) | 1206 | Pull-ups for `SD_CD`, `SD_D1`, `SD_MISO` and `SD_MOSI`
 RN5 | Resistor pack 10k Ω (CAY16-103J4LF) | 1206 | Pull-ups for `CP_IOWR`, `CP_IORD`, `CP_CS` (3V3 side) and `SS_W25Q16`
-RN6 | Resistor pack 10k Ω (CAY16-103J4LF) | 1206 | Pull-ups to **+5V** for `RST`, `CP_RTC_CS`, `CP_RTC_DS` and `CP_INT6` on the clockport
+RN6 | Resistor pack 10k Ω (CAY16-103J4LF) | 1206 | Pull-ups to **+5V** for the clockport: `CP_RST` (the open-drain output of U18), `CP_RTC_CS`, `CP_RTC_DS` and `CP_INT6`
+RN7 | Resistor pack 10k Ω (CAY16-103J4LF) | 1206 | Pull-ups to 3V3 on the bus-buffer control lines: `OE_D_HIGH`, `OE_D_LOW` and `DATA_DIR` for U7, and `OE_ABUS` for U4, U5 and U6. Quartus's "set I/O to weak pull-up prior to usermode" does not cover the whole configuration window, so these are external - they keep the data transceiver and the FET bus switches disabled until the FPGA is actually driving them
 C1 | Polarized Electrolytic Capacitor 100uF | CP_Elec_6.3x7.7 mm | [Wurth SMD WCAP-AS5H 100uF](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/865230245004/5727885)
 C2 | Polarized Electrolytic Capacitor 22uF | CP_Elec_5x5.8 mm | [Wurth SMD WCAP-AS5H 22uF](https://www.digikey.com/en/products/detail/w%C3%BCrth-elektronik/865230342002/5727846)
 C3-C8 | Ceramic Capacitor 10uF | 1206 | Bulk on the 3V3, 4V3, 3V3_C5 and clockport +5V rails
 C9-C11 | Ceramic Capacitor 4.7uF | 1206 | RP2354A supplies and core buck output
 C12 | Ceramic Capacitor 0.47uF = 470nF | 1206 |
 C13 | Ceramic Capacitor 0.22uF = 220nF | 1206 | Local reservoir at the ESP32-C5 3V3 pin
-C14-C19 | Ceramic Capacitor 0.1uF = 100nF | 0805 |
-C20-C46 | Ceramic Capacitor 0.1uF = 100nF | 0603 | Decoupling
+C14-C18, C73 | Ceramic Capacitor 0.1uF = 100nF | 0805 | C73 sits with C13 at the ESP32-C5 3V3 pin
+C19-C46 | Ceramic Capacitor 0.1uF = 100nF | 0603 | Decoupling. C19 is the local decoupling for U18
 C47,C48 | Ceramic Capacitor 0.01uF = 10nF | 0603 |
 C49,C50 | Ceramic Capacitor 15pF | 0603 | Load capacitors for Y1
 C51-C72 | Ceramic Capacitor 0.1uF = 100nF | 0402 | The cluster on the underside directly beneath U8 and U11
