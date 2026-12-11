@@ -759,21 +759,6 @@ Text GLabel 6450 2750 0    50   BiDi ~ 0
 UDS_3V3
 Text GLabel 6450 2550 0    50   BiDi ~ 0
 LDS_3V3
-Text GLabel 900  6200 0    50   Input ~ 0
-3V3
-Text GLabel 900  5900 0    50   Input ~ 0
-GND
-$Comp
-L Device:C C21
-U 1 1 620B176A
-P 1150 6050
-F 0 "C21" H 1200 6150 50  0000 L CNN
-F 1 "0.1uF" H 1150 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 1188 5900 50  0001 C CNN
-F 3 "~" H 1150 6050 50  0001 C CNN
-	1    1150 6050
-	1    0    0    -1  
-$EndComp
 $Comp
 L Device:C C47
 U 1 1 623684C1
@@ -785,30 +770,8 @@ F 3 "~" H 5350 6800 50  0001 C CNN
 	1    5350 6800
 	1    0    0    -1  
 $EndComp
-$Comp
-L Device:C C28
-U 1 1 623684A3
-P 2900 6050
-F 0 "C28" H 2950 6150 50  0000 L CNN
-F 1 "0.1uF" H 2900 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 2938 5900 50  0001 C CNN
-F 3 "~" H 2900 6050 50  0001 C CNN
-	1    2900 6050
-	1    0    0    -1  
-$EndComp
 Text Notes 2650 6550 0    100  ~ 0
 0805 0.1uF = 100nF
-$Comp
-L Device:C C23
-U 1 1 623E0F2C
-P 1650 6050
-F 0 "C23" H 1700 6150 50  0000 L CNN
-F 1 "0.1uF" H 1650 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 1688 5900 50  0001 C CNN
-F 3 "~" H 1650 6050 50  0001 C CNN
-	1    1650 6050
-	1    0    0    -1  
-$EndComp
 $Comp
 L Device:C C48
 U 1 1 623E1D0B
@@ -820,94 +783,28 @@ F 3 "~" H 5650 6800 50  0001 C CNN
 	1    5650 6800
 	1    0    0    -1  
 $EndComp
-$Comp
-L Device:C C26
-U 1 1 62441B62
-P 2400 6050
-F 0 "C26" H 2450 6150 50  0000 L CNN
-F 1 "0.1uF" H 2400 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 2438 5900 50  0001 C CNN
-F 3 "~" H 2400 6050 50  0001 C CNN
-	1    2400 6050
-	1    0    0    -1  
-$EndComp
-$Comp
-L Device:C C27
-U 1 1 62446240
-P 2650 6050
-F 0 "C27" H 2700 6150 50  0000 L CNN
-F 1 "0.1uF" H 2650 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 2688 5900 50  0001 C CNN
-F 3 "~" H 2650 6050 50  0001 C CNN
-	1    2650 6050
-	1    0    0    -1  
-$EndComp
-$Comp
-L Device:C C22
-U 1 1 62446FAF
-P 1400 6050
-F 0 "C22" H 1450 6150 50  0000 L CNN
-F 1 "0.1uF" H 1400 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 1438 5900 50  0001 C CNN
-F 3 "~" H 1400 6050 50  0001 C CNN
-	1    1400 6050
-	1    0    0    -1  
-$EndComp
-$Comp
-L Device:C C25
-U 1 1 62447982
-P 2150 6050
-F 0 "C25" H 2200 6150 50  0000 L CNN
-F 1 "0.1uF" H 2150 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 2188 5900 50  0001 C CNN
-F 3 "~" H 2150 6050 50  0001 C CNN
-	1    2150 6050
-	1    0    0    -1  
-$EndComp
-$Comp
-L Device:C C20
-U 1 1 62485EA7
-P 900 6050
-F 0 "C20" H 950 6150 50  0000 L CNN
-F 1 "0.1uF" H 900 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 938 5900 50  0001 C CNN
-F 3 "~" H 900 6050 50  0001 C CNN
-	1    900  6050
-	1    0    0    -1  
-$EndComp
 Wire Wire Line
 	7100 750  7400 750 
 $Comp
 L Device:C C40
 U 1 1 62524EDA
-P 6150 6050
-F 0 "C40" H 6200 6150 50  0000 L CNN
-F 1 "0.1uF" H 6150 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 6188 5900 50  0001 C CNN
-F 3 "~" H 6150 6050 50  0001 C CNN
-	1    6150 6050
+P 6500 6050
+F 0 "C40" H 6550 6150 50  0000 L CNN
+F 1 "0.1uF" H 6500 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 6538 5900 50  0001 C CNN
+F 3 "~" H 6500 6050 50  0001 C CNN
+	1    6500 6050
 	1    0    0    -1  
 $EndComp
 $Comp
 L Device:C C39
 U 1 1 6255AB6E
-P 5900 6050
-F 0 "C39" H 5950 6150 50  0000 L CNN
-F 1 "0.1uF" H 5900 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 5938 5900 50  0001 C CNN
-F 3 "~" H 5900 6050 50  0001 C CNN
-	1    5900 6050
-	1    0    0    -1  
-$EndComp
-$Comp
-L Device:C C30
-U 1 1 6263A5BF
-P 3400 6050
-F 0 "C30" H 3450 6150 50  0000 L CNN
-F 1 "0.1uF" H 3400 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 3438 5900 50  0001 C CNN
-F 3 "~" H 3400 6050 50  0001 C CNN
-	1    3400 6050
+P 6250 6050
+F 0 "C39" H 6300 6150 50  0000 L CNN
+F 1 "0.1uF" H 6250 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 6288 5900 50  0001 C CNN
+F 3 "~" H 6250 6050 50  0001 C CNN
+	1    6250 6050
 	1    0    0    -1  
 $EndComp
 $Sheet
@@ -938,47 +835,14 @@ GND
 Text GLabel 950  6950 0    50   Input ~ 0
 +5VDC
 $Comp
-L Device:C C38
-U 1 1 62106B38
-P 5400 6050
-F 0 "C38" H 5450 6150 50  0000 L CNN
-F 1 "0.1uF" H 5400 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 5438 5900 50  0001 C CNN
-F 3 "~" H 5400 6050 50  0001 C CNN
-	1    5400 6050
-	1    0    0    -1  
-$EndComp
-$Comp
-L Device:C C35
-U 1 1 621C2B09
-P 4650 6050
-F 0 "C35" H 4700 6150 50  0000 L CNN
-F 1 "0.1uF" H 4650 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 4688 5900 50  0001 C CNN
-F 3 "~" H 4650 6050 50  0001 C CNN
-	1    4650 6050
-	1    0    0    -1  
-$EndComp
-$Comp
-L Device:C C29
-U 1 1 6226157B
-P 3150 6050
-F 0 "C29" H 3200 6150 50  0000 L CNN
-F 1 "0.1uF" H 3150 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 3188 5900 50  0001 C CNN
-F 3 "~" H 3150 6050 50  0001 C CNN
-	1    3150 6050
-	1    0    0    -1  
-$EndComp
-$Comp
 L Device:C C41
 U 1 1 6226DADA
-P 6400 6050
-F 0 "C41" H 6450 6150 50  0000 L CNN
-F 1 "0.1uF" H 6400 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 6438 5900 50  0001 C CNN
-F 3 "~" H 6400 6050 50  0001 C CNN
-	1    6400 6050
+P 6750 6050
+F 0 "C41" H 6800 6150 50  0000 L CNN
+F 1 "0.1uF" H 6750 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 6788 5900 50  0001 C CNN
+F 3 "~" H 6750 6050 50  0001 C CNN
+	1    6750 6050
 	1    0    0    -1  
 $EndComp
 $Comp
@@ -1074,86 +938,29 @@ F 3 "~" H 9550 950 50  0001 C CNN
 	1    0    0    -1  
 $EndComp
 $Comp
-L Device:C C31
-U 1 1 681439C9
-P 3650 6050
-F 0 "C31" H 3700 6150 50  0000 L CNN
-F 1 "0.1uF" H 3650 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 3688 5900 50  0001 C CNN
-F 3 "~" H 3650 6050 50  0001 C CNN
-	1    3650 6050
-	1    0    0    -1  
-$EndComp
-$Comp
-L Device:C C33
-U 1 1 681A6453
-P 4150 6050
-F 0 "C33" H 4200 6150 50  0000 L CNN
-F 1 "0.1uF" H 4150 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 4188 5900 50  0001 C CNN
-F 3 "~" H 4150 6050 50  0001 C CNN
-	1    4150 6050
-	1    0    0    -1  
-$EndComp
-$Comp
 L Device:C C43
 U 1 1 681BA23A
-P 7300 6050
-F 0 "C43" H 7350 6150 50  0000 L CNN
-F 1 "0.1uF" H 7300 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 7338 5900 50  0001 C CNN
-F 3 "~" H 7300 6050 50  0001 C CNN
-	1    7300 6050
+P 7650 6050
+F 0 "C43" H 7700 6150 50  0000 L CNN
+F 1 "0.1uF" H 7650 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 7688 5900 50  0001 C CNN
+F 3 "~" H 7650 6050 50  0001 C CNN
+	1    7650 6050
 	1    0    0    -1  
 $EndComp
-$Comp
-L Device:C C32
-U 1 1 681E3D05
-P 3900 6050
-F 0 "C32" H 3950 6150 50  0000 L CNN
-F 1 "0.1uF" H 3900 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 3938 5900 50  0001 C CNN
-F 3 "~" H 3900 6050 50  0001 C CNN
-	1    3900 6050
-	1    0    0    -1  
-$EndComp
-$Comp
-L Device:C C37
-U 1 1 623F7CFB
-P 5150 6050
-F 0 "C37" H 5200 6150 50  0000 L CNN
-F 1 "0.1uF" H 5150 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 5188 5900 50  0001 C CNN
-F 3 "~" H 5150 6050 50  0001 C CNN
-	1    5150 6050
-	1    0    0    -1  
-$EndComp
-Text Notes 2800 5800 0    100  ~ 0
-0603 0.1uF = 100nF
-Text GLabel 5900 5900 0    50   Input ~ 0
+Text GLabel 6250 5900 0    50   Input ~ 0
 GND
-Text GLabel 7000 5900 0    50   Input ~ 0
+Text GLabel 7350 5900 0    50   Input ~ 0
 GND
-$Comp
-L Device:C C24
-U 1 1 6226213E
-P 1900 6050
-F 0 "C24" H 1950 6150 50  0000 L CNN
-F 1 "0.1uF" H 1900 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 1938 5900 50  0001 C CNN
-F 3 "~" H 1900 6050 50  0001 C CNN
-	1    1900 6050
-	1    0    0    -1  
-$EndComp
 $Comp
 L Device:C C42
 U 1 1 624EB4DA
-P 7000 6050
-F 0 "C42" H 7050 6150 50  0000 L CNN
-F 1 "0.1uF" H 7000 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 7038 5900 50  0001 C CNN
-F 3 "~" H 7000 6050 50  0001 C CNN
-	1    7000 6050
+P 7350 6050
+F 0 "C42" H 7400 6150 50  0000 L CNN
+F 1 "0.1uF" H 7350 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 7388 5900 50  0001 C CNN
+F 3 "~" H 7350 6050 50  0001 C CNN
+	1    7350 6050
 	1    0    0    -1  
 $EndComp
 Wire Notes Line
@@ -1439,17 +1246,6 @@ Text GLabel 2600 3650 0    50   Input ~ 0
 GND
 Text GLabel 3600 2550 2    50   Output ~ 0
 CP_INT6_3V3
-$Comp
-L Device:C C36
-U 1 1 623F86B0
-P 4900 6050
-F 0 "C36" H 4950 6150 50  0000 L CNN
-F 1 "0.1uF" H 4900 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 4938 5900 50  0001 C CNN
-F 3 "~" H 4900 6050 50  0001 C CNN
-	1    4900 6050
-	1    0    0    -1  
-$EndComp
 Text GLabel 5350 6950 0    50   Input ~ 0
 3V3
 Text GLabel 5350 6650 0    50   Input ~ 0
@@ -1460,35 +1256,13 @@ U 6AFE5B10
 F0 "RP2354A" 50
 F1 "RP2354A.sch" 50
 $EndSheet
-Text GLabel 5900 6200 0    50   Input ~ 0
+Text GLabel 6250 6200 0    50   Input ~ 0
 1V1
-Connection ~ 1900 5900
 Wire Wire Line
-	1900 5900 2150 5900
-Connection ~ 1900 6200
+	7350 6200 7650 6200
 Wire Wire Line
-	1900 6200 2150 6200
-Connection ~ 2150 5900
-Connection ~ 2150 6200
-Connection ~ 2900 5900
-Connection ~ 2900 6200
-Wire Wire Line
-	2900 5900 3150 5900
-Wire Wire Line
-	2900 6200 3150 6200
-Connection ~ 3150 5900
-Wire Wire Line
-	3150 5900 3400 5900
-Connection ~ 3150 6200
-Wire Wire Line
-	3150 6200 3400 6200
-Connection ~ 3400 5900
-Connection ~ 3400 6200
-Wire Wire Line
-	7000 6200 7300 6200
-Wire Wire Line
-	7000 5900 7300 5900
-Text GLabel 7000 6200 0    50   Input ~ 0
+	7350 5900 7650 5900
+Text GLabel 7350 6200 0    50   Input ~ 0
 +5VDC
 Text Notes 2400 7300 0    100  ~ 0
 0402 0.1uF = 100nF
@@ -1506,10 +1280,10 @@ F 3 "~" H 1500 6800 50  0001 C CNN
 	1    0    0    -1  
 $EndComp
 $Comp
-L Device:C C19
+L Device:C C73
 U 1 1 620E9DC4
 P 3350 6800
-F 0 "C19" H 3350 6900 50  0000 L CNN
+F 0 "C73" H 3350 6900 50  0000 L CNN
 F 1 "0.1uF" H 3350 6700 50  0000 L CNN
 F 2 "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder" H 3388 6650 50  0001 C CNN
 F 3 "~" H 3350 6800 50  0001 C CNN
@@ -1581,17 +1355,6 @@ Wire Notes Line
 	600  6400 600  7100
 Wire Notes Line
 	600  7100 1850 7100
-$Comp
-L Device:C C34
-U 1 1 6B988D83
-P 4400 6050
-F 0 "C34" H 4450 6150 50  0000 L CNN
-F 1 "0.1uF" H 4400 5950 50  0000 L CNN
-F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 4438 5900 50  0001 C CNN
-F 3 "~" H 4400 6050 50  0001 C CNN
-	1    4400 6050
-	1    0    0    -1  
-$EndComp
 Wire Notes Line
 	6850 7150 6850 7750
 Wire Notes Line
@@ -1905,46 +1668,6 @@ Wire Wire Line
 Wire Wire Line
 	6250 7650 6000 7650
 Connection ~ 6000 7650
-Wire Wire Line
-	2150 5900 2400 5900
-Wire Wire Line
-	2150 6200 2400 6200
-Connection ~ 2400 5900
-Wire Wire Line
-	2400 5900 2650 5900
-Connection ~ 2400 6200
-Wire Wire Line
-	2400 6200 2650 6200
-Connection ~ 1650 5900
-Wire Wire Line
-	1650 5900 1900 5900
-Connection ~ 1650 6200
-Wire Wire Line
-	1650 6200 1900 6200
-Wire Wire Line
-	3400 5900 3650 5900
-Wire Wire Line
-	3400 6200 3650 6200
-Connection ~ 3900 5900
-Connection ~ 3900 6200
-Wire Wire Line
-	3900 5900 4150 5900
-Wire Wire Line
-	3900 6200 4150 6200
-Connection ~ 4150 5900
-Connection ~ 4150 6200
-Connection ~ 3650 5900
-Wire Wire Line
-	3650 5900 3900 5900
-Connection ~ 3650 6200
-Wire Wire Line
-	3650 6200 3900 6200
-Connection ~ 2650 5900
-Wire Wire Line
-	2650 5900 2900 5900
-Connection ~ 2650 6200
-Wire Wire Line
-	2650 6200 2900 6200
 $Comp
 L Device:C_Small C71
 U 1 1 6BC27B4F
@@ -1957,65 +1680,15 @@ F 3 "~" H 6000 7500 50  0001 C CNN
 	1    0    0    -1  
 $EndComp
 Wire Wire Line
-	900  5900 1150 5900
+	6250 5900 6500 5900
 Wire Wire Line
-	900  6200 1150 6200
-Connection ~ 1150 5900
+	6250 6200 6500 6200
+Connection ~ 6500 5900
 Wire Wire Line
-	1150 5900 1400 5900
-Connection ~ 1150 6200
+	6500 5900 6750 5900
+Connection ~ 6500 6200
 Wire Wire Line
-	1150 6200 1400 6200
-Connection ~ 1400 5900
-Wire Wire Line
-	1400 5900 1650 5900
-Connection ~ 1400 6200
-Wire Wire Line
-	1400 6200 1650 6200
-Wire Wire Line
-	4150 5900 4400 5900
-Wire Wire Line
-	4150 6200 4400 6200
-Connection ~ 4400 5900
-Wire Wire Line
-	4400 5900 4650 5900
-Connection ~ 4400 6200
-Wire Wire Line
-	4400 6200 4650 6200
-Connection ~ 4650 5900
-Wire Wire Line
-	4650 5900 4900 5900
-Connection ~ 4650 6200
-Wire Wire Line
-	4650 6200 4900 6200
-Connection ~ 4900 5900
-Wire Wire Line
-	4900 5900 5150 5900
-Connection ~ 4900 6200
-Wire Wire Line
-	4900 6200 5150 6200
-Connection ~ 5150 5900
-Connection ~ 5150 6200
-Wire Wire Line
-	5150 5900 5400 5900
-Wire Wire Line
-	5150 6200 5400 6200
-Wire Wire Line
-	5900 5900 6150 5900
-Wire Wire Line
-	5900 6200 6150 6200
-Connection ~ 6150 5900
-Wire Wire Line
-	6150 5900 6400 5900
-Connection ~ 6150 6200
-Wire Wire Line
-	6150 6200 6400 6200
-Wire Notes Line
-	7600 6350 7600 5650
-Wire Notes Line
-	600  5650 7600 5650
-Wire Notes Line
-	7600 6350 600  6350
+	6500 6200 6750 6200
 Wire Notes Line
 	5000 6400 5000 7100
 Text Notes 5200 6550 0    100  ~ 0
@@ -2121,4 +1794,348 @@ Text GLabel 6850 5000 3    50   Input ~ 0
 OE_D_LOW
 Text GLabel 6950 5000 3    50   BiDi ~ 0
 DATA_DIR
+Wire Wire Line
+	5150 6200 5400 6200
+Wire Wire Line
+	5150 5900 5400 5900
+Connection ~ 5150 6200
+Connection ~ 5150 5900
+Wire Wire Line
+	4900 6200 5150 6200
+Connection ~ 4900 6200
+Wire Wire Line
+	4900 5900 5150 5900
+Connection ~ 4900 5900
+Wire Wire Line
+	4650 6200 4900 6200
+Connection ~ 4650 6200
+Wire Wire Line
+	4650 5900 4900 5900
+Connection ~ 4650 5900
+Wire Wire Line
+	4400 6200 4650 6200
+Connection ~ 4400 6200
+Wire Wire Line
+	4400 5900 4650 5900
+Connection ~ 4400 5900
+Wire Wire Line
+	4150 6200 4400 6200
+Wire Wire Line
+	4150 5900 4400 5900
+Wire Wire Line
+	1400 6200 1650 6200
+Connection ~ 1400 6200
+Wire Wire Line
+	1400 5900 1650 5900
+Connection ~ 1400 5900
+Wire Wire Line
+	1150 6200 1400 6200
+Connection ~ 1150 6200
+Wire Wire Line
+	1150 5900 1400 5900
+Connection ~ 1150 5900
+Wire Wire Line
+	900  6200 1150 6200
+Wire Wire Line
+	900  5900 1150 5900
+Wire Wire Line
+	2650 6200 2900 6200
+Connection ~ 2650 6200
+Wire Wire Line
+	2650 5900 2900 5900
+Connection ~ 2650 5900
+Wire Wire Line
+	3650 6200 3900 6200
+Connection ~ 3650 6200
+Wire Wire Line
+	3650 5900 3900 5900
+Connection ~ 3650 5900
+Connection ~ 4150 6200
+Connection ~ 4150 5900
+Wire Wire Line
+	3900 6200 4150 6200
+Wire Wire Line
+	3900 5900 4150 5900
+Connection ~ 3900 6200
+Connection ~ 3900 5900
+Wire Wire Line
+	3400 6200 3650 6200
+Wire Wire Line
+	3400 5900 3650 5900
+Wire Wire Line
+	1650 6200 1900 6200
+Connection ~ 1650 6200
+Wire Wire Line
+	1650 5900 1900 5900
+Connection ~ 1650 5900
+Wire Wire Line
+	2400 6200 2650 6200
+Connection ~ 2400 6200
+Wire Wire Line
+	2400 5900 2650 5900
+Connection ~ 2400 5900
+Wire Wire Line
+	2150 6200 2400 6200
+Wire Wire Line
+	2150 5900 2400 5900
+$Comp
+L Device:C C34
+U 1 1 6B988D83
+P 4650 6050
+F 0 "C34" H 4700 6150 50  0000 L CNN
+F 1 "0.1uF" H 4650 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 4688 5900 50  0001 C CNN
+F 3 "~" H 4650 6050 50  0001 C CNN
+	1    4650 6050
+	1    0    0    -1  
+$EndComp
+Connection ~ 3400 6200
+Connection ~ 3400 5900
+Wire Wire Line
+	3150 6200 3400 6200
+Connection ~ 3150 6200
+Wire Wire Line
+	3150 5900 3400 5900
+Connection ~ 3150 5900
+Wire Wire Line
+	2900 6200 3150 6200
+Wire Wire Line
+	2900 5900 3150 5900
+Connection ~ 2900 6200
+Connection ~ 2900 5900
+Connection ~ 2150 6200
+Connection ~ 2150 5900
+Wire Wire Line
+	1900 6200 2150 6200
+Connection ~ 1900 6200
+Wire Wire Line
+	1900 5900 2150 5900
+Connection ~ 1900 5900
+$Comp
+L Device:C C36
+U 1 1 623F86B0
+P 5150 6050
+F 0 "C36" H 5200 6150 50  0000 L CNN
+F 1 "0.1uF" H 5150 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 5188 5900 50  0001 C CNN
+F 3 "~" H 5150 6050 50  0001 C CNN
+	1    5150 6050
+	1    0    0    -1  
+$EndComp
+$Comp
+L Device:C C24
+U 1 1 6226213E
+P 2150 6050
+F 0 "C24" H 2200 6150 50  0000 L CNN
+F 1 "0.1uF" H 2150 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 2188 5900 50  0001 C CNN
+F 3 "~" H 2150 6050 50  0001 C CNN
+	1    2150 6050
+	1    0    0    -1  
+$EndComp
+Text Notes 2800 5800 0    100  ~ 0
+0603 0.1uF = 100nF
+$Comp
+L Device:C C37
+U 1 1 623F7CFB
+P 5400 6050
+F 0 "C37" H 5450 6150 50  0000 L CNN
+F 1 "0.1uF" H 5400 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 5438 5900 50  0001 C CNN
+F 3 "~" H 5400 6050 50  0001 C CNN
+	1    5400 6050
+	1    0    0    -1  
+$EndComp
+$Comp
+L Device:C C32
+U 1 1 681E3D05
+P 4150 6050
+F 0 "C32" H 4200 6150 50  0000 L CNN
+F 1 "0.1uF" H 4150 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 4188 5900 50  0001 C CNN
+F 3 "~" H 4150 6050 50  0001 C CNN
+	1    4150 6050
+	1    0    0    -1  
+$EndComp
+$Comp
+L Device:C C33
+U 1 1 681A6453
+P 4400 6050
+F 0 "C33" H 4450 6150 50  0000 L CNN
+F 1 "0.1uF" H 4400 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 4438 5900 50  0001 C CNN
+F 3 "~" H 4400 6050 50  0001 C CNN
+	1    4400 6050
+	1    0    0    -1  
+$EndComp
+$Comp
+L Device:C C31
+U 1 1 681439C9
+P 3900 6050
+F 0 "C31" H 3950 6150 50  0000 L CNN
+F 1 "0.1uF" H 3900 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 3938 5900 50  0001 C CNN
+F 3 "~" H 3900 6050 50  0001 C CNN
+	1    3900 6050
+	1    0    0    -1  
+$EndComp
+$Comp
+L Device:C C29
+U 1 1 6226157B
+P 3400 6050
+F 0 "C29" H 3450 6150 50  0000 L CNN
+F 1 "0.1uF" H 3400 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 3438 5900 50  0001 C CNN
+F 3 "~" H 3400 6050 50  0001 C CNN
+	1    3400 6050
+	1    0    0    -1  
+$EndComp
+$Comp
+L Device:C C35
+U 1 1 621C2B09
+P 4900 6050
+F 0 "C35" H 4950 6150 50  0000 L CNN
+F 1 "0.1uF" H 4900 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 4938 5900 50  0001 C CNN
+F 3 "~" H 4900 6050 50  0001 C CNN
+	1    4900 6050
+	1    0    0    -1  
+$EndComp
+$Comp
+L Device:C C38
+U 1 1 62106B38
+P 5650 6050
+F 0 "C38" H 5700 6150 50  0000 L CNN
+F 1 "0.1uF" H 5650 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 5688 5900 50  0001 C CNN
+F 3 "~" H 5650 6050 50  0001 C CNN
+	1    5650 6050
+	1    0    0    -1  
+$EndComp
+$Comp
+L Device:C C30
+U 1 1 6263A5BF
+P 3650 6050
+F 0 "C30" H 3700 6150 50  0000 L CNN
+F 1 "0.1uF" H 3650 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 3688 5900 50  0001 C CNN
+F 3 "~" H 3650 6050 50  0001 C CNN
+	1    3650 6050
+	1    0    0    -1  
+$EndComp
+$Comp
+L Device:C C20
+U 1 1 62485EA7
+P 1150 6050
+F 0 "C20" H 1200 6150 50  0000 L CNN
+F 1 "0.1uF" H 1150 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 1188 5900 50  0001 C CNN
+F 3 "~" H 1150 6050 50  0001 C CNN
+	1    1150 6050
+	1    0    0    -1  
+$EndComp
+$Comp
+L Device:C C25
+U 1 1 62447982
+P 2400 6050
+F 0 "C25" H 2450 6150 50  0000 L CNN
+F 1 "0.1uF" H 2400 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 2438 5900 50  0001 C CNN
+F 3 "~" H 2400 6050 50  0001 C CNN
+	1    2400 6050
+	1    0    0    -1  
+$EndComp
+$Comp
+L Device:C C22
+U 1 1 62446FAF
+P 1650 6050
+F 0 "C22" H 1700 6150 50  0000 L CNN
+F 1 "0.1uF" H 1650 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 1688 5900 50  0001 C CNN
+F 3 "~" H 1650 6050 50  0001 C CNN
+	1    1650 6050
+	1    0    0    -1  
+$EndComp
+$Comp
+L Device:C C27
+U 1 1 62446240
+P 2900 6050
+F 0 "C27" H 2950 6150 50  0000 L CNN
+F 1 "0.1uF" H 2900 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 2938 5900 50  0001 C CNN
+F 3 "~" H 2900 6050 50  0001 C CNN
+	1    2900 6050
+	1    0    0    -1  
+$EndComp
+$Comp
+L Device:C C26
+U 1 1 62441B62
+P 2650 6050
+F 0 "C26" H 2700 6150 50  0000 L CNN
+F 1 "0.1uF" H 2650 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 2688 5900 50  0001 C CNN
+F 3 "~" H 2650 6050 50  0001 C CNN
+	1    2650 6050
+	1    0    0    -1  
+$EndComp
+$Comp
+L Device:C C23
+U 1 1 623E0F2C
+P 1900 6050
+F 0 "C23" H 1950 6150 50  0000 L CNN
+F 1 "0.1uF" H 1900 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 1938 5900 50  0001 C CNN
+F 3 "~" H 1900 6050 50  0001 C CNN
+	1    1900 6050
+	1    0    0    -1  
+$EndComp
+$Comp
+L Device:C C28
+U 1 1 623684A3
+P 3150 6050
+F 0 "C28" H 3200 6150 50  0000 L CNN
+F 1 "0.1uF" H 3150 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 3188 5900 50  0001 C CNN
+F 3 "~" H 3150 6050 50  0001 C CNN
+	1    3150 6050
+	1    0    0    -1  
+$EndComp
+$Comp
+L Device:C C21
+U 1 1 620B176A
+P 1400 6050
+F 0 "C21" H 1450 6150 50  0000 L CNN
+F 1 "0.1uF" H 1400 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 1438 5900 50  0001 C CNN
+F 3 "~" H 1400 6050 50  0001 C CNN
+	1    1400 6050
+	1    0    0    -1  
+$EndComp
+Text GLabel 900  5900 0    50   Input ~ 0
+GND
+Text GLabel 900  6200 0    50   Input ~ 0
+3V3
+Wire Notes Line
+	7900 5650 7900 6350
+Wire Notes Line
+	600  5650 7900 5650
+Wire Notes Line
+	600  6350 7900 6350
+$Comp
+L Device:C C19
+U 1 1 6B2367FB
+P 900 6050
+F 0 "C19" H 950 6150 50  0000 L CNN
+F 1 "0.1uF" H 900 5950 50  0000 L CNN
+F 2 "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder" H 938 5900 50  0001 C CNN
+F 3 "~" H 900 6050 50  0001 C CNN
+	1    900  6050
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	5400 5900 5650 5900
+Connection ~ 5400 5900
+Wire Wire Line
+	5400 6200 5650 6200
+Connection ~ 5400 6200
 $EndSCHEMATC

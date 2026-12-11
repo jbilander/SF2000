@@ -31,7 +31,7 @@ Text GLabel 2950 2650 2    50   Input ~ 0
 Text GLabel 2450 3650 0    50   Input ~ 0
 GND
 Text GLabel 2950 3650 2    50   Input ~ 0
-RST
+CP_RST
 Text Notes 2500 2350 0    50   ~ 0
 CLOCKPORT
 Text GLabel 2950 3050 2    50   Input ~ 0
@@ -187,7 +187,7 @@ CP_D6_3V3
 Text GLabel 5550 3450 0    50   BiDi ~ 0
 CP_D7_3V3
 Text GLabel 4000 2750 3    50   Input ~ 0
-RST
+CP_RST
 Wire Wire Line
 	4100 2350 4000 2350
 Connection ~ 4100 2350
@@ -355,4 +355,48 @@ Text GLabel 7700 2350 1    50   Input ~ 0
 3V3
 Wire Wire Line
 	7700 2400 7700 2350
+$Comp
+L SF2000:74LVC1G07SE-7 U18
+U 1 1 6B1CF968
+P 2700 6000
+F 0 "U18" H 2700 6365 50  0000 C CNN
+F 1 "74LVC1G07SE-7" H 2700 6274 50  0000 C CNN
+F 2 "SF2000:SOT65P210X110-5N" H 3050 6200 50  0001 L CNN
+F 3 "" H 3050 6100 50  0001 L CNN
+	1    2700 6000
+	1    0    0    -1  
+$EndComp
+Text GLabel 3200 6000 2    50   Input ~ 0
+3V3
+Text GLabel 2200 6100 0    50   Input ~ 0
+GND
+Text GLabel 3200 5900 2    50   Output ~ 0
+CP_RST
+$Comp
+L Device:R_Small R?
+U 1 1 6B1E1F28
+P 1900 5800
+AR Path="/6B1E1F28" Ref="R?"  Part="1" 
+AR Path="/6AFE5B10/6B1E1F28" Ref="R?"  Part="1" 
+AR Path="/627A6500/6B1E1F28" Ref="R28"  Part="1" 
+F 0 "R28" H 1700 5800 50  0000 L CNN
+F 1 "1k" H 1950 5800 50  0000 L CNN
+F 2 "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" H 1900 5800 50  0001 C CNN
+F 3 "~" H 1900 5800 50  0001 C CNN
+	1    1900 5800
+	-1   0    0    1   
+$EndComp
+Wire Wire Line
+	1900 5700 1900 5650
+Wire Wire Line
+	2200 6000 1900 6000
+Wire Wire Line
+	1900 6000 1900 5900
+Wire Wire Line
+	1900 6000 1550 6000
+Connection ~ 1900 6000
+Text GLabel 1550 6000 0    50   Input ~ 0
+CP_RESET
+Text GLabel 1900 5650 1    50   Input ~ 0
+GND
 $EndSCHEMATC

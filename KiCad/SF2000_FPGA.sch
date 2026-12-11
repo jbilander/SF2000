@@ -1048,7 +1048,6 @@ NoConn ~ 2250 450
 NoConn ~ 2250 550 
 NoConn ~ 2250 750 
 NoConn ~ 2250 850 
-NoConn ~ 2250 950 
 NoConn ~ 2250 1850
 NoConn ~ 2250 1950
 NoConn ~ 2250 2150
@@ -1085,4 +1084,6 @@ Text GLabel 3950 4550 2    50   Input ~ 0
 JP3
 NoConn ~ 2250 8050
 NoConn ~ 2250 9150
+Text GLabel 2250 950  0    50   Input ~ 0
+CP_RESET
 $EndSCHEMATC
