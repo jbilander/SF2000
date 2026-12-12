@@ -20,10 +20,10 @@ https://github.com/jbilander/SF2000-FW
 Revision 3A
 <br />
 <a href="images/SF2000_rev3a_3Dview_topside.png">
-<img src="images/SF2000_rev3a_3Dview_topside.png" width="360" height="240">
+<img src="images/SF2000_rev3a_3Dview_topside.png" width="360" height="248">
 </a>
 <a href="images/SF2000_rev3a_3Dview_underside.png">
-<img src="images/SF2000_rev3a_3Dview_underside.png" width="360" height="240">
+<img src="images/SF2000_rev3a_3Dview_underside.png" width="360" height="248">
 </a>
 <br />
 Full schematic: <a href="images/SF2000_rev3a_schematic.pdf">SF2000_rev3a_schematic.pdf</a>
