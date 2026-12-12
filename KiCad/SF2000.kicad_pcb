@@ -8286,7 +8286,7 @@
     (fp_text reference U6 (at 0 -4.2 270) (layer F.SilkS)
       (effects (font (size 1 1) (thickness 0.15)))
     )
-    (fp_text value SN74CBT3244PW (at 0 4.2 270) (layer F.Fab) hide
+    (fp_text value SN74CBT3244CPWR (at 0 4.2 270) (layer F.Fab) hide
       (effects (font (size 1 1) (thickness 0.15)))
     )
     (fp_circle (center -1.4066 -2.6071) (end -1.0349 -2.5838) (layer F.SilkS) (width 0.3))
@@ -10259,7 +10259,7 @@
   (gr_text SWCLK (at 182.2042 99.3893) (layer F.SilkS) (tstamp 6AB3006D)
     (effects (font (size 1 1) (thickness 0.15)) (justify right))
   )
-  (gr_text "SN74CBT\n3244PW" (at 181.2042 121.3643 180) (layer F.SilkS) (tstamp 6AA183F1)
+  (gr_text "SN74CBT\n3244PWR" (at 181.2042 121.3643 180) (layer F.SilkS) (tstamp 6AA183F1)
     (effects (font (size 0.9 0.9) (thickness 0.15)) (justify left))
   )
   (gr_text 73 (at 191.5042 134.8143 90) (layer F.SilkS) (tstamp 6A9B599C)
