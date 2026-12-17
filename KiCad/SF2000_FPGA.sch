@@ -975,8 +975,6 @@ Text GLabel 2250 -2550 0    50   BiDi ~ 0
 CP_D7_3V3
 Text GLabel 2250 -2950 0    50   BiDi ~ 0
 CP_D0_3V3
-Text GLabel 2250 -750 0    50   Input ~ 0
-CP_D_OE
 Text GLabel 2250 -3050 0    50   Input ~ 0
 SD_D1
 Text GLabel 2250 -1450 0    50   BiDi ~ 0
@@ -1056,7 +1054,6 @@ NoConn ~ 2250 2350
 NoConn ~ 2250 2450
 NoConn ~ 2250 2550
 NoConn ~ 2250 2650
-NoConn ~ 2250 2750
 NoConn ~ 2250 3650
 NoConn ~ 2250 3950
 NoConn ~ 2250 4050
@@ -1084,6 +1081,10 @@ Text GLabel 3950 4550 2    50   Input ~ 0
 JP3
 NoConn ~ 2250 8050
 NoConn ~ 2250 9150
-Text GLabel 2250 950  0    50   Input ~ 0
+Text GLabel 2250 2750 0    50   Input ~ 0
 CP_RESET
+Text GLabel 2250 -750 0    50   Input ~ 0
+CP_BUF_OE
+Text GLabel 2250 950  0    50   Input ~ 0
+CP_RTC_CS_3V3
 $EndSCHEMATC
