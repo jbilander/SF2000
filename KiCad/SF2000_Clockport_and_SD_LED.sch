@@ -148,7 +148,7 @@ Wire Wire Line
 	6950 4350 7100 4350
 Wire Wire Line
 	7100 4250 7100 4350
-Text GLabel 5550 2650 0    50   Input ~ 0
+Text GLabel 5150 2650 0    50   Input ~ 0
 CP_D_DIR
 Text GLabel 5450 3600 0    50   Input ~ 0
 GND
@@ -402,4 +402,29 @@ Text GLabel 5550 5050 0    50   Input ~ 0
 CP_RTC_CS_3V3
 Text GLabel 4300 4000 3    50   Input ~ 0
 3V3
+$Comp
+L Device:R_Small R?
+U 1 1 6B2AE8D3
+P 5250 2350
+AR Path="/6B2AE8D3" Ref="R?"  Part="1" 
+AR Path="/6AFE5B10/6B2AE8D3" Ref="R?"  Part="1" 
+AR Path="/627A6500/6B2AE8D3" Ref="R29"  Part="1" 
+F 0 "R29" H 5050 2350 50  0000 L CNN
+F 1 "10k" H 5300 2350 50  0000 L CNN
+F 2 "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" H 5250 2350 50  0001 C CNN
+F 3 "~" H 5250 2350 50  0001 C CNN
+	1    5250 2350
+	-1   0    0    1   
+$EndComp
+Wire Wire Line
+	5250 2250 5250 2200
+Text GLabel 5250 2200 1    50   Input ~ 0
+GND
+Wire Wire Line
+	5250 2450 5250 2650
+Wire Wire Line
+	5250 2650 5550 2650
+Wire Wire Line
+	5250 2650 5150 2650
+Connection ~ 5250 2650
 $EndSCHEMATC
