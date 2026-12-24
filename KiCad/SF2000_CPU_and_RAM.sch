@@ -168,7 +168,7 @@ DQ5
 Text GLabel 5150 4600 0    50   BiDi ~ 0
 DQ6
 Text GLabel 6450 2600 2    50   BiDi ~ 0
-D7Q
+DQ7
 Text GLabel 5150 4800 0    50   BiDi ~ 0
 DQ8
 Text GLabel 5150 4300 0    50   BiDi ~ 0
