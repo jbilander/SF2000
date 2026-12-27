@@ -65,7 +65,7 @@ Text GLabel 2250 3550 0    50   Input ~ 0
 BG_CPU_3V3
 Text GLabel 2250 3450 0    50   Output ~ 0
 DTACK_CPU_3V3
-Text GLabel 3950 7750 2    50   Input ~ 0
+Text GLabel 3950 9550 2    50   Input ~ 0
 DTACK_MB_3V3
 Text GLabel 3950 11950 2    50   Input ~ 0
 BGACK_3V3
@@ -592,7 +592,7 @@ Text GLabel 3950 9450 2    50   BiDi ~ 0
 DQ1
 Text GLabel 3950 11150 2    50   BiDi ~ 0
 DQ2
-Text GLabel 3950 9550 2    50   BiDi ~ 0
+Text GLabel 3950 7750 2    50   BiDi ~ 0
 DQ3
 Text GLabel 3950 11250 2    50   BiDi ~ 0
 DQ4
@@ -602,7 +602,7 @@ Text GLabel 3950 11350 2    50   BiDi ~ 0
 DQ6
 Text GLabel 3950 11450 2    50   BiDi ~ 0
 DQ7
-Text GLabel 3950 5450 2    50   BiDi ~ 0
+Text GLabel 3950 5750 2    50   BiDi ~ 0
 DQ8
 Text GLabel 3950 5550 2    50   BiDi ~ 0
 DQ9
@@ -640,8 +640,6 @@ Text GLabel 3950 -2850 2    50   Output ~ 0
 A10_SDRAM
 Text GLabel 3950 5650 2    50   Output ~ 0
 A11_SDRAM
-Text GLabel 3950 5750 2    50   Output ~ 0
-A12_SDRAM
 Text GLabel 3950 2450 2    50   Output ~ 0
 A0_SDRAM
 Text GLabel 3950 1850 2    50   Input ~ 0
@@ -1087,4 +1085,5 @@ Text GLabel 2250 -750 0    50   Input ~ 0
 CP_BUF_OE
 Text GLabel 2250 950  0    50   Input ~ 0
 CP_RTC_CS_3V3
+NoConn ~ 3950 5450
 $EndSCHEMATC

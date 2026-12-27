@@ -207,8 +207,6 @@ Text GLabel 6450 4400 2    50   Input ~ 0
 A10_SDRAM
 Text GLabel 6450 3400 2    50   Input ~ 0
 A11_SDRAM
-Text GLabel 6450 3300 2    50   Input ~ 0
-A12_SDRAM
 Text GLabel 6450 4200 2    50   Input ~ 0
 A0_SDRAM
 Text GLabel 6450 2500 2    50   Input ~ 0
@@ -269,4 +267,10 @@ Text GLabel 6450 3600 2    50   Input ~ 0
 BA0_SDRAM
 Text GLabel 6450 3700 2    50   Input ~ 0
 BA1_SDRAM
+Text Label 7050 3300 0    50   ~ 0
+A12_SDRAM_NC
+Wire Wire Line
+	6450 3300 7050 3300
+Text GLabel 7050 3300 3    50   Input ~ 0
+GND
 $EndSCHEMATC
