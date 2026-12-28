@@ -238,7 +238,7 @@ Text GLabel 2600 4050 0    50   Input ~ 0
 GND
 Text GLabel 3600 2250 2    50   Input ~ 0
 GND
-Text GLabel 2600 3450 0    50   Output ~ 0
+Text GLabel 2000 3450 0    50   Output ~ 0
 BOSS
 Text GLabel 2600 4350 0    50   Output ~ 0
 A5
@@ -2138,4 +2138,26 @@ Connection ~ 5400 5900
 Wire Wire Line
 	5400 6200 5650 6200
 Connection ~ 5400 6200
+$Comp
+L Device:R_Small R30
+U 1 1 6B4F313E
+P 2100 3650
+F 0 "R30" H 2159 3696 50  0000 L CNN
+F 1 "47k" H 2159 3605 50  0000 L CNN
+F 2 "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder" H 2100 3650 50  0001 C CNN
+F 3 "~" H 2100 3650 50  0001 C CNN
+	1    2100 3650
+	1    0    0    -1  
+$EndComp
+Wire Wire Line
+	2000 3450 2100 3450
+Wire Wire Line
+	2100 3450 2100 3550
+Connection ~ 2100 3450
+Wire Wire Line
+	2100 3450 2600 3450
+Text GLabel 2100 3850 3    50   Input ~ 0
+GND
+Wire Wire Line
+	2100 3750 2100 3850
 $EndSCHEMATC
