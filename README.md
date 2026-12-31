@@ -64,10 +64,10 @@ U3 | Voltage Regulator 3.3V, TLV75533PDYDR | SOT-23-5 with thermal pad (DYD), 2.
 U4,U5 | Digital Bus Switch 24-Bit FET, SN74CBT16211CDGGR or SN74CBT16811CDGGR | TSSOP-56 | FET level-shifter, Amiga +5V bus <-> 3V3 <br />[SN74CBT16211CDGGR](https://www.mouser.com/en/ProductDetail/595-SN74CBT16211CDGG) (Mouser's own part number drops the trailing R, but it is the cut-tape CDGGR)
 U6 | Digital Bus Switch 8-Bit FET, SN74CBT3244CPWR | TSSOP-20 | FET level-shifter for the remaining control lines. Bank 1 (`1OE` = `OE_ABUS`) carries `R/W`, `/LDS`, `/UDS` and `/AS`; bank 2 (`2OE` tied to GND, so always on) carries `/BR`, `/BGACK`, `/BG` and `/DTACK` - all eight channels are in use. Note the **C**: the plain `SN74CBT3244` is obsolete and TI names the `C` as its drop-in replacement, which also adds -2V undershoot protection on the A and B ports - worth having on a 5V Amiga bus <br />[SN74CBT3244CPWR](https://www.mouser.com/en/ProductDetail/595-SN74CBT3244CPWR)
 U7 | Bus Transceiver 16-Bit with 30 Ω series termination, 74LVC162245ADGG | TSSOP-48 (SOT362-1) | Buffers the D0-D15 data bus, direction and output-enable driven by the FPGA (`DATA_DIR`, `OE_D_HIGH`, `OE_D_LOW`). The `162245` is the 16245 with 30 Ω series resistors built into the outputs, damping the edges into the data-bus traces without 16 discrete resistors. Same 48-pin Widebus pinout as the SN74LVC16245A it replaces (1DIR=1, 2DIR=24, 2OE=25, 1OE=48, VCC 7/18/31/42, GND 4/10/15/21/28/34/39/45), inputs tolerant to 5.5V, and IOFF so it will not load the Amiga bus when the card's 3V3 is down. Orientation matters when reading the firmware: the **A side faces the Amiga bus** and the B side is the local 3V3 bus shared by U10 and the FPGA, so `DATA_DIR` high is A -> B, a read. RN7 pulls it up, so the resting direction is inward and the card does not drive the Amiga's data bus by default - the same principle as R29 on U14, but the opposite polarity because there the A side faces the FPGA instead. Note that resting in read still leaves U7 driving the local 3V3 bus, and that on fast-RAM cycles U7 is disabled altogether because the FPGA sources D0-D15_3V3 from the SDRAM itself. Safest sequencing is to change `DATA_DIR` only while both `/OE` are high, and to disable U7 before the FPGA starts driving the local bus <br />[74LVC162245ADGG](https://www.mouser.com/en/ProductDetail/771-74LVC162245ADGG) / [datasheet](https://assets.nexperia.com/documents/data-sheet/74LVC_LVCH162245A.pdf)
-U8 | Intel/Altera MAX 10 FPGA, 10M04SCU324C8G | BGA-324, 15x15mm, 0.8mm pitch | 4000 LE, internal configuration flash and UFM. It has to be the `S` **single-supply** variant - there is no 1.2V core rail on this board. The symbol and footprint in KiCad are drawn as a 10M02 so the design can be downsized to a 10M02SCU324 later if it fits; the firmware is developed for the 10M04. In Quartus set both `VCCA voltage` and `VCC_ONE voltage` to **3.3V** under Operating Settings and Conditions - the single-supply MAX 10 is specified at either 3.0V or 3.3V nominal and this board is on the upper one, so the 3.0V default would have the Timing Analyzer modelling a device you do not have. **Known deviation:** the datasheet asks for VCCA to reach VCC_ONE through a filter, and here all four VCCA groups sit directly on the `3V3` net with only local decoupling. VCCA is the PLL's analog supply and the PLL generates the SDRAM clock, so if the 171.818 MHz ever looks jittery this is the first thing to suspect rather than the SDRAM controller <br />[10M04SCU324C8G](https://www.mouser.com/en/ProductDetail/989-10M04SCU324C8G) / [10M02SCU324C8G](https://www.mouser.com/en/ProductDetail/989-10M02SCU324C8G)
+U8 | Intel/Altera MAX 10 FPGA, 10M04SCU324**I7G** | BGA-324, 15x15mm, 0.8mm pitch | 4000 LE, internal configuration flash and UFM. It has to be the `S` **single-supply** variant - there is no 1.2V core rail on this board. **The speed grade changed late and it matters.** Rev. 3A was developed on a `C8G`, the slowest grade offered, and that part closes timing fine until DMA into fast RAM is added. With DMA it does not: a 48-seed placement sweep gave a best of **-0.049 ns** with the distribution centred near -0.53 and not one seed passing, which is the part being out of road rather than the placer being unlucky. The `I7G` is one grade faster (MAX 10 commercial is -C7/-C8, industrial -I6/-I7), same U324 package, same single-supply variant, and closes at **+0.362 ns** with 8 of 16 seeds passing and zero violated paths - and it does that at the industrial **100 °C** corner where the C8G was being judged at 85 °C, so it absorbs 15 °C more derating and still clears by 0.41 ns more. **Downsizing to a 10M02 is now effectively closed:** the Fitter still reports `10M02SCU324I7G` as compatible and the design uses only about 1060 of 4000 logic cells, but `sfsd.device` is 12,432 bytes and the 10M02's user flash is 12 KB - 144 bytes short - where the 10M04's UFM0 is 16 KB. If the SD card driver is to live in the FPGA's own flash and be presented during autoconfig, the 10M04 is required. The KiCad symbol and footprint are still drawn as a 10M02, which stays pin-compatible, so the board itself does not change. In Quartus set both `VCCA voltage` and `VCC_ONE voltage` to **3.3V** under Operating Settings and Conditions - the single-supply MAX 10 is specified at either 3.0V or 3.3V nominal and this board is on the upper one, so the 3.0V default would have the Timing Analyzer modelling a device you do not have. **With the I7G you must also set the junction temperature range to -40 and 100 °C** in the same dialog - leaving it at the commercial 0/85 analyses a corner the part is not binned for, and Quartus will not warn you. **Known deviation:** the datasheet asks for VCCA to reach VCC_ONE through a filter, and here all four VCCA groups sit directly on the `3V3` net with only local decoupling. VCCA is the PLL's analog supply and the PLL generates the SDRAM clock, so if the 171.818 MHz ever looks jittery this is the first thing to suspect rather than the SDRAM controller <br />[10M04SCU324I7G](https://www.digikey.co.uk/en/products/detail/altera/10M04SCU324I7G/18175944) (DigiKey 544-10M04SCU324I7G-ND). Buy from stock rather than on lead time - manufacturer standard lead time shows as 12 to 33 weeks depending on region. Mouser did not list the I7G variant when this was checked, only the C8G, so check availability before relying on either distributor
 U9 | W25Q16JVSNIQ 16 Mbit SPI NOR Flash memory | SOIC-8_3.9x4.9mm_P1.27mm (150-mil Narrow JEDEC SOIC) | [W25Q16JVSNIQ](https://www.digikey.com/en/products/detail/winbond-electronics/w25q16jvsniq/6193768) or [AT25SF161B-SSHD-T](https://www.mouser.com/en/ProductDetail/724-AT25SF161BSSHDT)
 U10 | Motorola CPU MC68SEC000AA20 20MHz | QFP-64_14x14mm_Pitch0.8mm | [MC68SEC000AA20](https://shop.tvsat.com.pl/en_GB/searchquery/68sec000/1/phot/5?url=68sec000)
-U11 | SDRAM 8Mx16 (128 Mbit), <br /> IS42S16800J-5BL **(-5, preferred)** or <br /> AS4C8M16SA-6BINTR or <br /> IM1216SDBABG-6I | TFBGA-54, 8x8mm, 0.8mm pitch | Replaces the four SRAMs of Rev. 2B. 128 Mbit is 16 MB, which is the whole address space the MC68SEC000 can reach, so there is nothing to gain from a bigger part. **Fit a -5 speed grade if you can.** The controller clocks the SDRAM at 171.818 MHz (5.8201 ns) with CAS latency 3 - see the SDRAM section below - and a -5 part is specified to tCK3 = 5 ns, so it has 16% margin. A **-6 part is rated 166 MHz at CL3, tCK3 = 6 ns, so 171.818 MHz is 3.0% over specification** with no CL4 to fall back on. Everything else about a -6 is fine at this clock: tAC3 of 5.0 ns costs 200 ps of a 5.87 ns read margin, tIS/tIH are identical to the -5 so write margin is untouched, and the longer tRCD/tRP/tRAS/tRC are already covered by the controller's existing cycle counts with no RTL change and no extra wait states (verified against the checker model: 0 violations, same 0.712 average). So a -6 will very likely run, since speed grades are binned and a -6 is often a -5 die - but **it is an overclock and it is untested as of rev 3A**. It will be tested, and this note updated. SDRAM run past tCK fails as occasional wrong bits rather than cleanly, which is unpleasant to diagnose remotely, so the -5 is the recommendation for a board other people will build. Ball `G1` is the 256 Mbit part's `A12` and a **no-connect on the 128 Mbit parts**; it is tied to GND on rev 3A, so a mis-populated 256 Mbit part degrades to 128 Mbit behaviour instead of running with a floating row address input. That also means the footprint is now **128 Mbit only** - `A12` is no longer routed to the FPGA, because a 24-bit address bus cannot reach a 256 Mbit part anyway. On the Alliance part the `-6BINTR` suffix is cut tape and `-6BIN` is the tray version of the same device, which costs noticeably more <br />[AS4C8M16SA-6BINTR](https://www.mouser.com/en/ProductDetail/913-4C8M16SA-6BINTR) / [IM1216SDBABG-6I](https://www.mouser.com/en/ProductDetail/822-IM1216SDBABG-6I)
+U11 | SDRAM 8Mx16 (128 Mbit), <br /> IS42S16800J-5BL **(-5, preferred)** or <br /> AS4C8M16SA-6BINTR or <br /> IM1216SDBABG-6I | TFBGA-54, 8x8mm, 0.8mm pitch | Replaces the four SRAMs of Rev. 2B. 128 Mbit is 16 MB, which is the whole address space the MC68SEC000 can reach, so there is nothing to gain from a bigger part. **Fit a -5 speed grade if you can.** The controller clocks the SDRAM at 171.818 MHz (5.8201 ns) with CAS latency 3 - see the SDRAM section below - and a -5 part is specified to tCK3 = 5 ns, so it has 16% margin. A **-6 part is rated 166 MHz at CL3, tCK3 = 6 ns, so 171.818 MHz is 3.0% over specification** with no CL4 to fall back on. Everything else about a -6 is fine at this clock: tAC3 of 5.0 ns costs 200 ps of a 6.02 ns read margin, tIS/tIH are identical to the -5 so write margin is untouched, and the longer tRCD/tRP/tRAS/tRC are already covered by the controller's existing cycle counts with no RTL change and no extra wait states (verified against the checker model across 16 configurations - both clock grids, both line standards, both densities, both grades - 0 violations, same 1.709 average). So a -6 will very likely run, since speed grades are binned and a -6 is often a -5 die - but **it is an overclock and it is untested as of rev 3A**. It will be tested, and this note updated. SDRAM run past tCK fails as occasional wrong bits rather than cleanly, which is unpleasant to diagnose remotely, so the -5 is the recommendation for a board other people will build. Ball `G1` is the 256 Mbit part's `A12` and a **no-connect on the 128 Mbit parts**; it is tied to GND on rev 3A, so a mis-populated 256 Mbit part degrades to 128 Mbit behaviour instead of running with a floating row address input. That also means the footprint is now **128 Mbit only** - `A12` is no longer routed to the FPGA, because a 24-bit address bus cannot reach a 256 Mbit part anyway. On the Alliance part the `-6BINTR` suffix is cut tape and `-6BIN` is the tray version of the same device, which costs noticeably more <br />[AS4C8M16SA-6BINTR](https://www.mouser.com/en/ProductDetail/913-4C8M16SA-6BINTR) / [IM1216SDBABG-6I](https://www.mouser.com/en/ProductDetail/822-IM1216SDBABG-6I)
 U12 | 74HCT2G14GV,125 Dual Schmitt Trigger Inverter | TSOP-6 / SOT457 / SC-74 | Drives the SD_LED header J9 and the /SD_ACTIVE pin J10 at +5V <br />[74HCT2G14GV,125](https://www.mouser.com/en/ProductDetail/771-HCT2G14GV125)
 U13 | ESP32-C5-WROOM-1U-N8R8 | Module, 18 x 25.5mm, U.FL antenna connector | The `-1U` variant uses an external antenna, so no PCB antenna keep-out is needed under or beside the module. If you fit the PCB-antenna `-1` variant instead, the module has to be moved so its antenna end hangs over the board edge <br />[ESP32-C5-WROOM-1U-N8R8](https://www.mouser.com/en/ProductDetail/356-ESP32C5WRM1UN8R8) / [ESP32-C5-WROOM-1-N8R8](https://www.mouser.com/en/ProductDetail/356-ESP32C5WROM1N8R8)
 U14 | Level shifter 74LVC8T245PW,118 | TSSOP-24 | Clockport data bus CP_D0-CP_D7. 3V3 on the A side, +5V on the B side, direction from the FPGA on `CP_D_DIR` and output-enable on the shared `CP_BUF_OE` <br />[74LVC8T245PW,118](https://www.mouser.com/en/ProductDetail/771-74LVC8T245PW118)
@@ -190,11 +190,24 @@ time:
  
 | access | wait states |
 |-|-|
-| write | **0** |
-| read, row hit | 1 |
-| read, row miss | 2 |
-| worst case, refresh collision | 6 |
-| **average over the test mix** | **0.712** |
+| write, row hit | 1 |
+| read, row hit | 2 |
+| read, row miss | 3 |
+| write, row miss | 4 |
+| worst case, refresh collision | 5 |
+| **average over 406 accesses** | **1.709** |
+
+These are measured by `tb_dtack`, which counts the wait states a real 68000
+inserts rather than estimating them. **An earlier version of this table was one
+better on every row** - 0 for a write, 1 for a row-hit read, 0.712 average - and
+that was real, but it belonged to a read schedule that has since been withdrawn.
+It took the DTACK *timing* from the controller's early acknowledge and the data
+straight off the SDRAM's DQ pads, with no capture register. That works at 85 MHz
+and cannot work at 171.818 MHz: it puts a second destination on DQ on a clock
+with no capture phase, and it measured -5.085 ns. Taking both timing and data
+from the registered path costs exactly one wait state per access, because the
+68000 only samples DTACK at the end of S4 and at each wait-cycle boundary, so
+losing 5.820 ns usually loses a whole CPU clock.
  
 Three things had to be solved to get there, and all three are worth knowing if
 you are reworking this board or porting the firmware.
@@ -216,20 +229,37 @@ normal. The MAX 10 datasheet says why, in the pin capacitance notes: *"When VREF
 pin is used as regular input or output, Fmax performance is reduced due to
 higher pin capacitance."* Rev. 3A moves them: `DQ3` to T6, swapping with
 `DTACK_MB` which runs at 7 MHz and does not care, and `DQ8` to R4, freed by
-deleting `A12_SDRAM`. The write path went from +1.002 ns to +2.793 ns and the
+deleting `A12_SDRAM`. The write path went from +1.002 ns to +2.889 ns and the
 bus is now uniform across all sixteen bits.
  
 **3. The last 500 ps was placement, not logic.** Five rounds of register packing
 took the worst setup path from -3.762 ns to -0.108, and then stopped working,
 because by that point 72% of the critical path was routing - five LUTs scattered
 across five logic array blocks on a die the Fitter reported as 1% utilised.
-Sixteen Fitter seeds on the identical netlist spanned -0.391 to +0.121 ns.
+Sixteen Fitter seeds on the identical netlist spanned -0.391 to +0.362 ns.
 Quartus Lite has no physical synthesis for MAX 10, so the placement seed is the
 only handle, and it is pinned in the project file. **Re-sweep it after any
 change that moves the critical path.**
+
+A seed sweep is worth trying when the shortfall is smaller than the spread
+between seeds. When it is not, the part is the problem: adding DMA to the
+fast-RAM path on the C8G left a deficit that 48 seeds could not close, with the
+whole distribution centred near -0.53 ns and a single outlier at -0.049. That is
+what moved this board to the I7G. The sweep script now also refuses to run if
+the pin assignments have gone missing, after a device change made through the
+Quartus GUI silently deleted all 160 of them and produced a plausible-looking
+set of numbers for a pinout that was not the board's.
  
-Timing now closes on all three corners (Slow 85 C +0.025, Slow 0 C +0.285,
-Fast 0 C +3.496), with reads at +5.869 ns and writes at +2.793 ns of margin.
+Timing now closes on all three corners of the I7G (Slow 100 C +0.362,
+Slow -40 C +0.825, Fast -40 C +3.463), with reads at +6.023 ns and writes at
++2.889 ns of margin, and no violated paths at any corner.
+
+DMA into fast RAM is implemented and verified in simulation against the real
+controller and a timing-checking memory model, so the Amiga's own bus masters
+can read and write card RAM directly. The read pipeline depth is verified too,
+which matters more than it sounds: if it were off by one, every fast RAM read
+would return the previous word, and during bring-up that looks like faulty
+memory rather than like a pipeline. It is wrong at 1 and at 3 and correct at 2.
 R1, the 22 Ω series resistor on `CLK_SDRAM`, is sized for a 12 mA driver into a
 50-60 Ω microstrip and is correct for either drive setting.
  
